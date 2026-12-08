@@ -142,9 +142,9 @@ enum EvatrStatus: string
     }
 
     /**
-     * The HTTP status eVATR answers with; null where the BZSt names none.
+     * The HTTP status eVATR answers with.
      */
-    public function httpStatus(): ?int
+    public function httpStatus(): int
     {
         return match ($this) {
             self::Code0000 => 200,
