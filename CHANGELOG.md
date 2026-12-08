@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.2
+
+### Changed
+
+- `EvatrStatus` follows eVATR's status messages of 2026-12-08: `evatr-0001`
+  now has HTTP status 200, and the German message of `evatr-2008` reads
+  "liegt eine Besonderheit vor".
+- `EvatrStatus::httpStatus()` returns `int` instead of `?int`, since every
+  code now names an HTTP status. Code that checks for null keeps working.
+
+### Fixed
+
+- The weekly spec-drift check retries a source that does not answer (a
+  timeout or a 5xx answer) instead of failing on a passing outage.
+
 ## 0.2.1
 
 ### Fixed
