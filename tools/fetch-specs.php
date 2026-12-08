@@ -9,9 +9,11 @@ declare(strict_types=1);
  * snapshot changed, so a change at the BZSt or the Commission is noticed.
  */
 
+use GoSuccess\VatId\Exception\TransportException;
 use GoSuccess\VatId\Http\CurlHttpClient;
 use GoSuccess\VatId\Http\Method;
 use GoSuccess\VatId\Http\Request;
+use GoSuccess\VatId\Http\Response;
 
 require __DIR__ . '/../vendor/autoload.php';
 
@@ -41,10 +43,43 @@ function canonical(mixed $value): mixed
     return $value;
 }
 
-$http = new CurlHttpClient();
+/**
+ * The answer of a source, asked up to three times: a connection that times out
+ * or a 5xx answer is the service's bad moment (eVATR did not answer the runner
+ * within 10 seconds on 2026-12-07), not a change of the specification.
+ *
+ * @param non-empty-string $url
+ */
+function fetch(CurlHttpClient $http, string $url): Response
+{
+    $attempts = 3;
+
+    for ($attempt = 1; ; $attempt++) {
+        try {
+            $response = $http->send(new Request(Method::Get, $url, ['Accept' => 'application/json, application/yaml, */*']));
+
+            if ($response->statusCode < 500 || $attempt === $attempts) {
+                return $response;
+            }
+
+            $reason = "HTTP {$response->statusCode}";
+        } catch (TransportException $exception) {
+            if ($attempt === $attempts) {
+                throw $exception;
+            }
+
+            $reason = $exception->getMessage();
+        }
+
+        fwrite(STDERR, "{$url}: {$reason}; attempt {$attempt} of {$attempts}, retrying\n");
+        sleep(15 * $attempt);
+    }
+}
+
+$http = new CurlHttpClient(timeout: 60.0, connectTimeout: 30.0);
 
 foreach ($sources as $file => $url) {
-    $response = $http->send(new Request(Method::Get, $url, ['Accept' => 'application/json, application/yaml, */*']));
+    $response = fetch($http, $url);
 
     if (!$response->isSuccessful) {
         fwrite(STDERR, "{$url}: HTTP {$response->statusCode}\n");
