@@ -38,7 +38,7 @@ is kept. `gueltigAb` and `gueltigBis` are read as dates.
 ## Status codes
 
 `EvatrStatus` holds the 26 codes of `GET /v1/info/statusmeldungen` as of
-2026-10-18 with category (`Ergebnis` → `Result`, `Hinweis` → `Notice`, `Fehler` →
+2026-12-08 with category (`Ergebnis` → `Result`, `Hinweis` → `Notice`, `Fehler` →
 `Error`), HTTP status, field and the German message. The snapshot
 `resources/specs/evatr-statusmeldungen.json` pins them in the unit tests; the
 weekly spec-drift workflow and the live test fail when the BZSt changes them. An
