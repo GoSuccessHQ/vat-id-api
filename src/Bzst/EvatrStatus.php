@@ -7,7 +7,7 @@ namespace GoSuccess\VatId\Bzst;
 /**
  * The status codes of eVATR with the BZSt's category, HTTP status, field and
  * German message, as published by `GET /v1/info/statusmeldungen` on
- * 2026-10-18. A code that is not listed here arrives as its raw string (see
+ * 2026-12-08. A code that is not listed here arrives as its raw string (see
  * {@see Confirmation::$status}).
  */
 enum EvatrStatus: string
@@ -100,7 +100,7 @@ enum EvatrStatus: string
             self::Code2005 => 'Die angegebene eigene DE USt-IdNr. ist zum Anfragezeitpunkt nicht gültig.',
             self::Code2006 => 'Die angefragte USt-IdNr. ist zum Anfragezeitpunkt nicht gültig. Sie war gültig im Zeitraum, der durch die Werte in den Feldern gueltigAb und gueltigBis beschrieben ist.',
             self::Code2007 => 'Bei der Verarbeitung der Daten aus dem angefragten EU-Mitgliedstaat ist ein Fehler aufgetreten. Ihre Anfrage kann deshalb nicht bearbeitet werden.',
-            self::Code2008 => 'Die angefragte USt-IdNr. ist zum Anfragezeitpunkt gültig. Für die qualifizierte Bestätigungsanfrage liegt einer Besonderheit vor. Für Rückfragen wenden Sie sich an das BZSt.',
+            self::Code2008 => 'Die angefragte USt-IdNr. ist zum Anfragezeitpunkt gültig. Für die qualifizierte Bestätigungsanfrage liegt eine Besonderheit vor. Für Rückfragen wenden Sie sich an das BZSt.',
             self::Code2011 => 'Eine Bearbeitung Ihrer Anfrage ist zurzeit nicht möglich. Bitte versuchen Sie es später noch einmal.',
             self::Code3011 => 'Eine Bearbeitung Ihrer Anfrage ist zurzeit nicht möglich. Bitte versuchen Sie es später noch einmal.',
         };
@@ -142,13 +142,13 @@ enum EvatrStatus: string
     }
 
     /**
-     * The HTTP status eVATR answers with; null where the BZSt names none.
+     * The HTTP status eVATR answers with.
      */
-    public function httpStatus(): ?int
+    public function httpStatus(): int
     {
         return match ($this) {
             self::Code0000 => 200,
-            self::Code0001 => null,
+            self::Code0001 => 200,
             self::Code0002 => 400,
             self::Code0003 => 400,
             self::Code0004 => 400,

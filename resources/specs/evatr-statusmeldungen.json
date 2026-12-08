@@ -7,6 +7,7 @@
     },
     {
         "feld": "datenschutz",
+        "httpcode": 200,
         "kategorie": "Hinweis",
         "meldung": "Bitte bestätigen Sie den Datenschutzhinweis.",
         "status": "evatr-0001"
@@ -151,7 +152,7 @@
     {
         "httpcode": 200,
         "kategorie": "Hinweis",
-        "meldung": "Die angefragte USt-IdNr. ist zum Anfragezeitpunkt gültig. Für die qualifizierte Bestätigungsanfrage liegt einer Besonderheit vor. Für Rückfragen wenden Sie sich an das BZSt.",
+        "meldung": "Die angefragte USt-IdNr. ist zum Anfragezeitpunkt gültig. Für die qualifizierte Bestätigungsanfrage liegt eine Besonderheit vor. Für Rückfragen wenden Sie sich an das BZSt.",
         "status": "evatr-2008"
     },
     {
