@@ -23,7 +23,13 @@ jobs:
         run: composer install --prefer-dist --no-progress
 
       - name: Fetch the specifications
-        run: composer specs
+        run: |
+          status=0
+          composer specs || status=$?
+          if [ "$status" -eq 2 ]; then
+            echo "::error::A service answered with different versions (see the log); the snapshots stay as committed. Run again once the service is consistent."
+          fi
+          exit "$status"
 
       - name: Fail if a snapshot changed
         run: |
