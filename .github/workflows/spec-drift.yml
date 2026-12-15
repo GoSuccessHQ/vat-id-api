@@ -23,15 +23,19 @@ jobs:
         run: composer install --prefer-dist --no-progress
 
       - name: Fetch the specifications
+        id: fetch
         run: |
           status=0
           composer specs || status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
           if [ "$status" -eq 2 ]; then
-            echo "::error::A service answered with different versions (see the log); the snapshots stay as committed. Run again once the service is consistent."
+            echo "::error::A service answered with different versions (see the log); its snapshot stays as committed. Run again once the service is consistent."
           fi
           exit "$status"
 
+      # Also after a service answered inconsistently, so a change of another source is still reported.
       - name: Fail if a snapshot changed
+        if: ${{ !cancelled() && (steps.fetch.outcome == 'success' || steps.fetch.outputs.status == '2') }}
         run: |
           if ! git diff --exit-code resources/specs; then
             echo "::error::VIES or eVATR changed. Review the diff, update the clients and EvatrStatus, and commit the snapshots."

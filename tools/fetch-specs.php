@@ -119,7 +119,7 @@ function snapshot(string $file, string $url): string
  * Such a source keeps its committed snapshot and the run fails with its own
  * message instead of reporting a change.
  */
-$samples = 8;
+$samples = 10;
 $pause = 3;
 $mixed = [];
 
@@ -137,8 +137,8 @@ foreach ($sources as $file => $url) {
 
     if (count($versions) > 1) {
         $mixed[] = $file;
-        $counts = implode(', ', array_values($versions));
-        fwrite(STDERR, "{$url}: " . count($versions) . " different versions in {$samples} answers ({$counts}); the service is not consistent, so {$file} is left unchanged\n");
+        $committed = $versions[(string) file_get_contents(__DIR__ . "/../resources/specs/{$file}")] ?? 0;
+        fwrite(STDERR, "{$url}: " . count($versions) . " different versions in {$samples} answers, {$committed} of them as committed; the service is not consistent, so {$file} is left unchanged\n");
 
         continue;
     }
