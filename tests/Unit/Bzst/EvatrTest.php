@@ -279,6 +279,53 @@ final class EvatrTest extends TestCase
     }
 
     /**
+     * eVATR changed these two entries on 2026-12-08 and withdrew the change later.
+     *
+     * @return iterable<string, array{string, ?int, string}>
+     */
+    public static function statusMessageVersions(): iterable
+    {
+        yield 'no HTTP status for evatr-0001' => [
+            '[{"status":"evatr-0001","kategorie":"Hinweis","feld":"datenschutz","meldung":"Bitte bestätigen Sie den Datenschutzhinweis."},'
+            . '{"status":"evatr-2008","kategorie":"Hinweis","httpcode":200,"meldung":"liegt einer Besonderheit vor"}]',
+            null,
+            'liegt einer Besonderheit vor',
+        ];
+        yield 'HTTP status 200 for evatr-0001' => [
+            '[{"status":"evatr-0001","kategorie":"Hinweis","httpcode":200,"feld":"datenschutz","meldung":"Bitte bestätigen Sie den Datenschutzhinweis."},'
+            . '{"status":"evatr-2008","kategorie":"Hinweis","httpcode":200,"meldung":"liegt eine Besonderheit vor"}]',
+            200,
+            'liegt eine Besonderheit vor',
+        ];
+    }
+
+    #[DataProvider('statusMessageVersions')]
+    public function testReadsBothVersionsOfTheStatusMessages(string $body, ?int $httpStatus, string $message): void
+    {
+        $messages = $this->client(new MockHttpClient(new Response(200, $body)))->statusMessages();
+
+        self::assertCount(2, $messages);
+        self::assertSame('evatr-0001', $messages[0]->status);
+        self::assertSame($httpStatus, $messages[0]->httpStatus);
+        self::assertSame('evatr-2008', $messages[1]->status);
+        self::assertSame($message, $messages[1]->message);
+    }
+
+    public function testConfirmationIsReadByItsCodeAndTheActualHttpStatus(): void
+    {
+        $client = $this->client(new MockHttpClient(new Response(200, '{"status":"evatr-2008"}'), new Response(200, '{"status":"evatr-0001"}')));
+
+        $peculiarity = $client->confirm(VatId::parse('ATU12345678'));
+        $privacyNotice = $client->confirm(VatId::parse('ATU12345678'));
+
+        self::assertSame(EvatrStatus::Code2008, $peculiarity->status);
+        self::assertTrue($peculiarity->isValid());
+        self::assertSame(EvatrStatus::Code0001, $privacyNotice->status);
+        self::assertFalse($privacyNotice->isValid());
+        self::assertSame(200, $privacyNotice->httpStatus);
+    }
+
+    /**
      * @return iterable<string, array{int, string}>
      */
     public static function answers(): iterable

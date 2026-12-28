@@ -38,11 +38,13 @@ is kept. `gueltigAb` and `gueltigBis` are read as dates.
 ## Status codes
 
 `EvatrStatus` holds the 26 codes of `GET /v1/info/statusmeldungen` as of
-2026-12-08 with category (`Ergebnis` → `Result`, `Hinweis` → `Notice`, `Fehler` →
-`Error`), HTTP status, field and the German message. The snapshot
+2026-12-28 with category (`Ergebnis` → `Result`, `Hinweis` → `Notice`, `Fehler` →
+`Error`), HTTP status (null where the BZSt names none), field and the German message. The snapshot
 `resources/specs/evatr-statusmeldungen.json` pins them in the unit tests; the
 weekly spec-drift workflow and the live test fail when the BZSt changes them. An
-unknown code arrives as its raw string with category `Unknown`. `isValid()` is
+unknown code arrives as its raw string with category `Unknown`. A changed text or
+HTTP status in that list never affects a confirmation: it is read by its code
+alone, and `statusMessages()` returns the list as eVATR serves it. `isValid()` is
 true for `evatr-0000`, `evatr-0003` (valid, but a field of the qualified request
 was missing) and `evatr-2008`.
 

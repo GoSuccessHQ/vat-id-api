@@ -98,8 +98,8 @@ $qualified->city;
 A confirmation is qualified when the company is given (name and city are
 required, street and postal code optional; a blank detail is refused before the
 request, since eVATR would answer `evatr-0003`). `EvatrStatus` knows the 26 codes the
-BZSt published on 2026-12-08, each with `category()`, `message()` (German),
-`field()` and `httpStatus()`; `statusMessages()` and `memberStates()` read the
+BZSt lists as of 2026-12-28, each with `category()`, `message()` (German),
+`field()` and `httpStatus()` (null where the BZSt names none); `statusMessages()` and `memberStates()` read the
 info endpoints live.
 
 The BZSt documents test values: requester `DE123456789`, requested
