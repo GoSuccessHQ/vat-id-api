@@ -311,6 +311,20 @@ final class EvatrTest extends TestCase
         self::assertSame($message, $messages[1]->message);
     }
 
+    public function testConfirmationIsReadByItsCodeAndTheActualHttpStatus(): void
+    {
+        $client = $this->client(new MockHttpClient(new Response(200, '{"status":"evatr-2008"}'), new Response(200, '{"status":"evatr-0001"}')));
+
+        $peculiarity = $client->confirm(VatId::parse('ATU12345678'));
+        $privacyNotice = $client->confirm(VatId::parse('ATU12345678'));
+
+        self::assertSame(EvatrStatus::Code2008, $peculiarity->status);
+        self::assertTrue($peculiarity->isValid());
+        self::assertSame(EvatrStatus::Code0001, $privacyNotice->status);
+        self::assertFalse($privacyNotice->isValid());
+        self::assertSame(200, $privacyNotice->httpStatus);
+    }
+
     /**
      * @return iterable<string, array{int, string}>
      */
