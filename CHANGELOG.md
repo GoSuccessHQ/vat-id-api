@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.3.0
+
+### Changed
+
+- **Breaking:** `EvatrStatus::httpStatus()` returns `?int` again, as up to
+  0.2.1: null where the BZSt names no HTTP status, currently `evatr-0001`. Code
+  that relies on the `int` of 0.2.2 has to handle null. The return type stays
+  nullable from now on, even if every code names an HTTP status again.
+- `EvatrStatus` follows eVATR's status messages of 2026-12-28, which withdrew
+  the change of 2026-12-08: `evatr-0001` has no HTTP status, and the German
+  message of `evatr-2008` reads "liegt einer Besonderheit vor". Confirmations
+  are not affected; they are read by their code alone.
+
+### Fixed
+
+- The weekly spec-drift check tells a service that answers with different
+  versions side by side from a changed specification.
+
 ## 0.2.2
 
 ### Changed
