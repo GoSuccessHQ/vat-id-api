@@ -35,6 +35,8 @@ final class VatIdTest extends TestCase
         yield 'greece as EL' => ['EL123456789', 'EL', '123456789'];
         yield 'northern ireland' => ['XI123456789', 'XI', '123456789'];
         yield 'non-breaking and thin spaces' => ["DE\u{00A0}123\u{202F}456\u{2009}789", 'DE', '123456789'];
+        yield 'en and em dash' => ["DE\u{2013}123\u{2014}456789", 'DE', '123456789'];
+        yield 'typographic and non-breaking hyphen' => ["DE\u{2010}123\u{2011}456789", 'DE', '123456789'];
         yield 'letters and symbols allowed' => ['NL123456789B01', 'NL', '123456789B01'];
     }
 

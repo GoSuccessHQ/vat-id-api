@@ -57,7 +57,7 @@ final readonly class VatId implements Stringable
      */
     public static function parse(string $value): self
     {
-        $compact = preg_replace('/[\s.\-]+/u', '', $value);
+        $compact = preg_replace('/[\s.\p{Pd}]+/u', '', $value);
 
         if ($compact === null) {
             throw new InvalidArgumentException('The VAT ID is not valid UTF-8.');
