@@ -246,6 +246,34 @@ final class EvatrTest extends TestCase
         self::assertNull($confirmation->city);
     }
 
+    #[DataProvider('impossibleDates')]
+    public function testImpossibleDatesAreRefusedInsteadOfShifted(string $date): void
+    {
+        $this->expectException(SerializationException::class);
+        $this->expectExceptionMessage('Field gueltigBis must be a date.');
+
+        $this->client(new MockHttpClient(new Response(200, '{"status":"evatr-2006","gueltigBis":"' . $date . '"}')))->confirm(VatId::parse('ATU12345678'));
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function impossibleDates(): iterable
+    {
+        yield 'day after the end of the month' => ['2026-02-30'];
+        yield 'leap day in a common year' => ['2026-02-29'];
+        yield 'zero date' => ['0000-00-00'];
+        yield 'month 13' => ['2026-13-01'];
+        yield 'with a time' => ['2026-02-30T10:00:00Z'];
+    }
+
+    public function testLeapDayIsRead(): void
+    {
+        $confirmation = $this->client(new MockHttpClient(new Response(200, '{"status":"evatr-2006","gueltigBis":"2028-02-29"}')))->confirm(VatId::parse('ATU12345678'));
+
+        self::assertSame('2028-02-29', $confirmation->validUntil?->format('Y-m-d'));
+    }
+
     public function testUnknownCategoryDoesNotHideTheOtherMessages(): void
     {
         $messages = $this->client(new MockHttpClient(new Response(200, '[{"status":"evatr-0000","kategorie":"Ergebnis","meldung":"a"},{"status":"evatr-9999","kategorie":"Warnung","meldung":"b"},{"status":"evatr-9998","meldung":"c"}]')))->statusMessages();

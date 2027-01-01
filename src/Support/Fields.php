@@ -140,7 +140,9 @@ final readonly class Fields
             return null;
         }
 
-        if (preg_match('/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2}))?$/D', $value) !== 1) {
+        // DateTimeImmutable would shift an impossible day, e.g. February 30, to another date.
+        if (preg_match('/^(\d{4})-(\d{2})-(\d{2})(T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2}))?$/D', $value, $match) !== 1
+            || !checkdate((int) $match[2], (int) $match[3], (int) $match[1])) {
             throw $this->invalid($key, 'a date');
         }
 
