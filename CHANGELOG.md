@@ -14,6 +14,8 @@
   `SerializationException` instead of returning a shifted date.
 - The documentation of `timeout: 0.0` names the limit that remains: a request
   without any data for 60 seconds is aborted, also while waiting for the answer.
+- A retry delay of more than about 4,295 seconds is waited in full instead of
+  wrapping around to almost nothing.
 ## 0.3.0
 
 ### Changed
