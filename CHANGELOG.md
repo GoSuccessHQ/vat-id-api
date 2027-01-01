@@ -12,6 +12,8 @@
   not know as `StatusCategory::Unknown` instead of refusing the whole list.
 - An answer with an impossible calendar date (e.g. `2026-02-30`) throws a
   `SerializationException` instead of returning a shifted date.
+- The documentation of `timeout: 0.0` names the limit that remains: a request
+  without any data for 60 seconds is aborted, also while waiting for the answer.
 ## 0.3.0
 
 ### Changed

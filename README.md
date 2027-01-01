@@ -155,8 +155,10 @@ try {
 
 ## Configuration and custom transport
 
-`ClientOptions` sets timeouts (30 s), retries (2), backoff and user agent. A
-custom transport implements `GoSuccess\VatId\Http\HttpClient`.
+`ClientOptions` sets timeouts (30 s), retries (2), backoff and user agent.
+`timeout: 0.0` lifts the total limit, but a request without any data for 60
+seconds is still aborted, also while it waits for the answer. A custom transport
+implements `GoSuccess\VatId\Http\HttpClient`.
 
 ## Specification drift
 
