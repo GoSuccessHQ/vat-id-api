@@ -18,6 +18,8 @@
   wrapping around to almost nothing.
 - The eVATR example says "could not be checked" instead of "not valid" when
   eVATR did not judge the VAT ID, e.g. during an outage.
+- `VatId::parse()` drops typographic dashes (e.g. the en dash) like the hyphen.
+
 ## 0.3.0
 
 ### Changed
