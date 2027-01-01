@@ -246,6 +246,14 @@ final class EvatrTest extends TestCase
         self::assertNull($confirmation->city);
     }
 
+    public function testUnknownCategoryDoesNotHideTheOtherMessages(): void
+    {
+        $messages = $this->client(new MockHttpClient(new Response(200, '[{"status":"evatr-0000","kategorie":"Ergebnis","meldung":"a"},{"status":"evatr-9999","kategorie":"Warnung","meldung":"b"},{"status":"evatr-9998","meldung":"c"}]')))->statusMessages();
+
+        self::assertSame([StatusCategory::Result, StatusCategory::Unknown, StatusCategory::Unknown], array_map(static fn($message): StatusCategory => $message->category, $messages));
+        self::assertSame(['a', 'b', 'c'], array_map(static fn($message): string => $message->message, $messages));
+    }
+
     public function testListErrorsNameTheEndpoint(): void
     {
         $this->expectException(SerializationException::class);

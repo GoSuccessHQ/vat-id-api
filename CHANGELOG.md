@@ -8,6 +8,8 @@
   documented: an invalid argument, such as a malformed VAT ID, now throws
   `Exception\InvalidArgumentException`. It extends PHP's own
   `InvalidArgumentException`, so code that catches that one keeps working.
+- `Evatr::statusMessages()` reads a message with a category this package does
+  not know as `StatusCategory::Unknown` instead of refusing the whole list.
 ## 0.3.0
 
 ### Changed

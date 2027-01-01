@@ -26,7 +26,7 @@ final readonly class StatusMessage
     {
         return new self(
             $fields->string('status'),
-            $fields->nullableEnum('kategorie', StatusCategory::class) ?? StatusCategory::Unknown,
+            $fields->tolerantEnum('kategorie', StatusCategory::class) ?? StatusCategory::Unknown,
             $fields->nullableInt('httpcode'),
             $fields->nullableString('feld'),
             $fields->string('meldung'),
