@@ -124,7 +124,7 @@ Every exception implements `GoSuccess\VatId\Exception\VatIdException`.
 | `ApiException` and its subclasses | an error response without a readable answer (e.g. a proxy's HTML page) |
 | `TransportException` | network failure after the retries |
 | `SerializationException` | an answer cannot be read (also an eVATR answer with a status whose other fields are malformed), or the request cannot be encoded (e.g. invalid UTF-8 in a company name); the message names the field path |
-| `InvalidArgumentException` | a malformed VAT ID, or eVATR without a German requester |
+| `InvalidArgumentException` | a malformed VAT ID, a blank company or trader detail, an invalid option, or eVATR without a German requester; extends PHP's own class |
 
 Network failures and server errors (5xx) are retried with backoff (both services
 only read); eVATR's 5xx answers with a status are returned after the retries.

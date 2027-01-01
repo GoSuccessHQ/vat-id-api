@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace GoSuccess\VatId\Vies;
 
-use InvalidArgumentException;
+use GoSuccess\VatId\Exception\InvalidArgumentException;
 
 /**
  * Trader details to compare with the registered data (approximate matching),
