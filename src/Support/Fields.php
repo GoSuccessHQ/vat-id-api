@@ -105,23 +105,9 @@ final readonly class Fields
     }
 
     /**
-     * @template T of BackedEnum
-     *
-     * @param class-string<T> $enum
-     *
-     * @return T|null null when the field is missing
-     */
-    public function nullableEnum(string $key, string $enum): ?BackedEnum
-    {
-        $value = $this->nullableString($key);
-
-        return $value === null ? null : ($enum::tryFrom($value) ?? throw $this->invalid($key, 'one of the known values'));
-    }
-
-    /**
-     * Like {@see nullableEnum()}, but a value this package does not know (also
-     * an empty one) is null instead of an error: for secondary fields whose
-     * unknown value must not make the whole answer unreadable.
+     * The enum of a field, null when it is missing. A value this package does
+     * not know (also an empty one) is null as well instead of an error, since
+     * these are secondary fields that must not make the whole answer unreadable.
      *
      * @template T of BackedEnum
      *
