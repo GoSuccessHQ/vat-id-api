@@ -16,6 +16,8 @@
   without any data for 60 seconds is aborted, also while waiting for the answer.
 - A retry delay of more than about 4,295 seconds is waited in full instead of
   wrapping around to almost nothing.
+- The eVATR example says "could not be checked" instead of "not valid" when
+  eVATR did not judge the VAT ID, e.g. during an outage.
 ## 0.3.0
 
 ### Changed
