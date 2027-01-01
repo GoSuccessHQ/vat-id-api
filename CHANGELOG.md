@@ -10,6 +10,8 @@
   `InvalidArgumentException`, so code that catches that one keeps working.
 - `Evatr::statusMessages()` reads a message with a category this package does
   not know as `StatusCategory::Unknown` instead of refusing the whole list.
+- An answer with an impossible calendar date (e.g. `2026-02-30`) throws a
+  `SerializationException` instead of returning a shifted date.
 ## 0.3.0
 
 ### Changed
