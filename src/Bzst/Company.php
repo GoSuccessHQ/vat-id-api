@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace GoSuccess\VatId\Bzst;
 
-use InvalidArgumentException;
+use GoSuccess\VatId\Exception\InvalidArgumentException;
 
 /**
  * The company details of a qualified confirmation. Name and city are required

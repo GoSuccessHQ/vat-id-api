@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace GoSuccess\VatId;
 
-use InvalidArgumentException;
+use GoSuccess\VatId\Exception\InvalidArgumentException;
 use Stringable;
 
 /**

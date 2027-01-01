@@ -6,6 +6,7 @@ namespace GoSuccess\VatId\Bzst;
 
 use GoSuccess\VatId\ClientOptions;
 use GoSuccess\VatId\Exception\ApiException;
+use GoSuccess\VatId\Exception\InvalidArgumentException;
 use GoSuccess\VatId\Exception\SerializationException;
 use GoSuccess\VatId\Exception\TransportException;
 use GoSuccess\VatId\Http\Connection;
@@ -14,7 +15,6 @@ use GoSuccess\VatId\Http\HttpClient;
 use GoSuccess\VatId\Http\Response;
 use GoSuccess\VatId\Support\Fields;
 use GoSuccess\VatId\VatId;
-use InvalidArgumentException;
 use SensitiveParameter;
 
 /**

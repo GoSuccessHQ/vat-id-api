@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Every exception of the package can be caught as `VatIdException`, as
+  documented: an invalid argument, such as a malformed VAT ID, now throws
+  `Exception\InvalidArgumentException`. It extends PHP's own
+  `InvalidArgumentException`, so code that catches that one keeps working.
 ## 0.3.0
 
 ### Changed
