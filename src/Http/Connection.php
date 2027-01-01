@@ -23,6 +23,11 @@ use SensitiveParameter;
  */
 final class Connection
 {
+    /**
+     * Seconds of a single usleep() call; a longer wait is split.
+     */
+    private const float MAX_SLEEP = 1_000.0;
+
     private readonly string $baseUri;
 
     /** The request behind the last response, for {@see failure()}. */
@@ -122,6 +127,11 @@ final class Connection
     private function wait(int $attempt): void
     {
         $delay = min($this->options->maxRetryDelay, $this->options->retryBaseDelay * (2 ** $attempt));
+
+        // usleep() takes 32 bits of microseconds, about 4,295 seconds; more would wrap around.
+        for (; $delay > self::MAX_SLEEP; $delay -= self::MAX_SLEEP) {
+            usleep((int) (self::MAX_SLEEP * 1_000_000));
+        }
 
         if ($delay > 0.0) {
             usleep((int) ($delay * 1_000_000));

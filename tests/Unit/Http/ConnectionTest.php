@@ -11,6 +11,7 @@ use GoSuccess\VatId\Http\Connection;
 use GoSuccess\VatId\Http\Response;
 use GoSuccess\VatId\Tests\Support\MockHttpClient;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(Connection::class)]
@@ -50,6 +51,46 @@ final class ConnectionTest extends TestCase
 
         self::assertSame(200, $this->connection($http)->post('/check', [])->statusCode);
         self::assertSame(3, $http->callCount());
+    }
+
+    /**
+     * In a process of its own, which is stopped while it waits.
+     */
+    #[DataProvider('retryDelays')]
+    public function testWaitsBeforeARetry(string $delay, bool $retriesAtOnce): void
+    {
+        $process = proc_open([\PHP_BINARY, \dirname(__DIR__, 2) . '/Support/wait-for-retry.php', $delay], [1 => ['pipe', 'w']], $pipes);
+        self::assertIsResource($process);
+
+        try {
+            self::assertSame("attempt 1\n", fgets($pipes[1]));
+
+            $read = [$pipes[1]];
+            $write = $except = null;
+            $changed = stream_select($read, $write, $except, $retriesAtOnce ? 10 : 1);
+
+            self::assertSame($retriesAtOnce ? 1 : 0, $changed);
+
+            if ($retriesAtOnce) {
+                self::assertSame("attempt 2\n", fgets($pipes[1]));
+            }
+        } finally {
+            proc_terminate($process);
+            fclose($pipes[1]);
+            proc_close($process);
+        }
+    }
+
+    /**
+     * @return iterable<string, array{string, bool}>
+     */
+    public static function retryDelays(): iterable
+    {
+        yield 'short' => ['0.01', true];
+        // 2^32 microseconds are 4294.967296 seconds.
+        yield 'beyond 32 bits of microseconds' => ['4295', false];
+        // Just above 2^64 microseconds.
+        yield 'beyond 64 bits of microseconds' => ['18446744073709.56', false];
     }
 
     public function testReturnsTheLastServerErrorAfterTheRetries(): void
