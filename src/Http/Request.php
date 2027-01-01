@@ -14,7 +14,9 @@ final readonly class Request
      * @param array<string, string> $headers Map of header name => value.
      * @param string|null           $body    Request body, if any.
      * @param float|null            $timeout        Maximum duration of the whole request in
-     *                                              seconds; `0.0` disables the limit and
+     *                                              seconds; `0.0` disables the limit
+     *                                              ({@see CurlHttpClient} still aborts after
+     *                                              60 seconds without any data) and
      *                                              `null` uses the transport's default.
      * @param float|null            $connectTimeout Maximum duration of the connection phase
      *                                              in seconds; `null` uses the transport's

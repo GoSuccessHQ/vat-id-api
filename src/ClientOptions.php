@@ -22,7 +22,10 @@ final readonly class ClientOptions
      * the transport was created with.
      *
      * @param float  $timeout        Maximum duration of a request in seconds; `0.0` means
-     *                               no limit.
+     *                               no limit in total, but {@see Http\CurlHttpClient} still
+     *                               aborts a request without any data for 60 seconds, also
+     *                               while it waits for the answer. Set a higher timeout to
+     *                               wait longer.
      * @param float  $connectTimeout Maximum duration of the connection phase in seconds.
      * @param int    $maxRetries     How often a request is retried after a network failure
      *                               or a server error (5xx). Both services only read, so a
